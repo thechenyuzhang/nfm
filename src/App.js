@@ -13,12 +13,8 @@ class App extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      foo: "bar",
       resumeData: {}
     };
-
-    ReactGA.initialize("UA-110570651-1");
-    ReactGA.pageview(window.location.pathname);
   }
 
   getResumeData() {
@@ -37,6 +33,11 @@ class App extends Component {
   }
 
   componentDidMount() {
+    const trackingId = process.env.REACT_APP_GA_TRACKING_ID;
+    if (trackingId) {
+      ReactGA.initialize(trackingId);
+      ReactGA.pageview(window.location.pathname);
+    }
     this.getResumeData();
   }
 
