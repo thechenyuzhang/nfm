@@ -1,8 +1,19 @@
-# NFM · React portfolio study
+# NFM · How do you identify a repeated gallery tile?
 
-This copy of React Nice Resume uses the original sample profile. Its most useful example is the project gallery. Twelve entries in one JSON array reuse six photographs. A project title and an image can both occur more than once, so neither makes a reliable key by itself.
+This study uses the original React Nice Resume sample data. **Twelve entries share six photos.** Some titles repeat as well. A gallery needs a way to distinguish the entries even when they look alike.
 
-![Upstream template preview](public/images/img.jpg)
+| Field | What it identifies | Where it fails |
+| --- | --- | --- |
+| Filename | The image on disk | Two cards can use the same photograph. |
+| Title | A label visible to the reader | Titles repeat or change. |
+| Position | The slot in this list | Reordering places a different project in that slot. |
+
+The current layout is a static gallery. If it became an editable collection, I would add a stable project ID to each row before supporting reorder or selection across edits.
+
+![Upstream React portfolio template](public/images/img.jpg)
+
+<details>
+<summary>Follow one gallery item and check its assets</summary>
 
 ## From file to page
 
@@ -19,6 +30,8 @@ npm start
 ```
 
 The first step works without packages. It checks the profile shape and confirms that the profile and project images exist on disk. The app uses React 17 and react-scripts 4. Use `npm run build` for a static build in a compatible environment.
+
+</details>
 
 ## Before adapting the template
 
